@@ -1,0 +1,8 @@
+﻿streamlit
+faster-whisper
+sarvamai
+python-dotenv
+langdetect
+reportlab
+huggingface-hub
+pytest>=8.0
