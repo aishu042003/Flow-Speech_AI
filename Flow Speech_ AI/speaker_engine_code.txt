@@ -1,0 +1,49 @@
+def diarize_audio(
+    audio_path,
+    hf_token,
+    model_name="pyannote/speaker-diarization-3.1"
+):
+
+    if not hf_token:
+        raise ValueError(
+            "Hugging Face access token is required."
+        )
+
+    try:
+        from pyannote.audio import Pipeline
+
+    except ImportError as exc:
+
+        raise RuntimeError(
+            "Please install pyannote.audio."
+        ) from exc
+
+    pipeline = Pipeline.from_pretrained(
+        model_name,
+        use_auth_token=hf_token
+    )
+
+    if pipeline is None:
+        raise RuntimeError(
+            "Unable to load speaker model. Check model access."
+        )
+
+    diarization = pipeline(str(audio_path))
+
+    speaker_rows = []
+
+    for turn, _, speaker in diarization.itertracks(
+        yield_label=True
+    ):
+
+        speaker_rows.append({
+
+            "start": float(turn.start),
+
+            "end": float(turn.end),
+
+            "speaker": str(speaker)
+
+        })
+
+    return speaker_rows
