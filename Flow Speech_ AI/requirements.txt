@@ -1,66 +1,35 @@
 
-# ==========================================
 # SPEECHFLOW AI - REQUIREMENTS
-# ==========================================
 
-# Streamlit Application
 streamlit>=1.36
 
-# ==========================================
-# SPEECH RECOGNITION
-# ==========================================
+# Speech recognition
+faster-whisper==1.2.1
+av==18.1.0
 
-faster-whisper>=1.0.3
-
-# ==========================================
-# AUDIO PROCESSING
-# ==========================================
-
+# Audio processing
 librosa>=0.10.2
 soundfile>=0.12
 audioread>=3.0
 numpy>=1.26
 scipy>=1.11
-av<19
 
-# ==========================================
-# DATA PROCESSING
-# ==========================================
-
+# Data processing
 pandas>=2.2
 
-# ==========================================
-# LANGUAGE DETECTION & TRANSLATION
-# ==========================================
-
+# Language detection and translation
 langdetect>=1.0.9
 deep-translator>=1.11.4
 
-# ==========================================
-# SPEAKER DIARIZATION
-# ==========================================
-
+# Speaker diarization
 pyannote.audio>=3.3,<4
 torch
 torchaudio
 
-# ==========================================
-# AI & NLP
-# ==========================================
-
+# AI and NLP
 transformers
 sentencepiece
 huggingface-hub
 
-# ==========================================
-# PDF REPORT GENERATION
-# ==========================================
-
+# PDF reports
 reportlab
-
-# ==========================================
-# TESTING
-# ==========================================
-
-pytest>=8.0
-av==18.1.0
