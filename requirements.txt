@@ -6,3 +6,4 @@ langdetect
 reportlab
 huggingface-hub
 pytest>=8.0
+librosa
